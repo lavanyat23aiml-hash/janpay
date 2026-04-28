@@ -78,12 +78,12 @@ const HomeScreen = ({ balance, walletBalance, handlePreload, isOnline, syncStats
                 display: 'grid',
                 gridTemplateColumns: 'repeat(4, 1fr)',
                 gap: '12px',
-                marginBottom: '28px'
+                marginBottom: '32px'
             }}>
                 {quickActions.map((action, i) => (
                     <motion.div
                         key={action.label}
-                        whileHover={{ scale: 1.05 }}
+                        whileHover={{ scale: 1.05, translateY: -2 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => navigate(action.path)}
                         style={{ textAlign: 'center', cursor: 'pointer' }}
@@ -91,17 +91,18 @@ const HomeScreen = ({ balance, walletBalance, handlePreload, isOnline, syncStats
                         <div style={{
                             background: 'white',
                             padding: '16px',
-                            borderRadius: '18px',
+                            borderRadius: '20px',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            boxShadow: '0 8px 16px rgba(0,0,0,0.05)',
-                            marginBottom: '8px',
-                            color: action.color
+                            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                            marginBottom: '10px',
+                            color: action.color,
+                            border: '1px solid #f1f5f9'
                         }}>
                             {action.icon}
                         </div>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#666' }}>
+                        <span style={{ fontSize: '0.65rem', fontWeight: 800, color: '#475569', letterSpacing: '0.025em' }}>
                             {action.label.toUpperCase()}
                         </span>
                     </motion.div>
@@ -109,18 +110,29 @@ const HomeScreen = ({ balance, walletBalance, handlePreload, isOnline, syncStats
             </div>
 
             {/* Balances Quick View */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '24px' }}>
-                <div className="card" style={{ padding: '16px', background: 'linear-gradient(135deg, #673ab7 0%, #512da8 100%)', color: 'white', border: 'none' }}>
-                    <p style={{ fontSize: '0.65rem', fontWeight: 800, opacity: 0.8, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <Wallet size={12} /> {t('wallet_balance')}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '28px' }}>
+                <div className="card" style={{ 
+                    padding: '20px', 
+                    background: 'linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)', 
+                    color: 'white', 
+                    border: 'none',
+                    boxShadow: '0 10px 15px -3px rgba(79, 70, 229, 0.3)'
+                }}>
+                    <p style={{ fontSize: '0.7rem', fontWeight: 700, opacity: 0.9, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '4px', letterSpacing: '0.02em' }}>
+                        <Wallet size={14} /> {t('wallet_balance').toUpperCase()}
                     </p>
-                    <h2 style={{ fontSize: '1.4rem', fontWeight: 800 }}>₹{walletBalance.toLocaleString()}</h2>
+                    <h2 style={{ fontSize: '1.6rem', fontWeight: 800, letterSpacing: '-0.02em' }}>₹{walletBalance.toLocaleString()}</h2>
                 </div>
-                <div className="card" style={{ padding: '16px', background: 'white', border: '1px solid #e1d5ff' }}>
-                    <p style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--primary)', opacity: 0.8, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <Zap size={12} fill="var(--primary)" /> {t('offline_tokens')}
+                <div className="card" style={{ 
+                    padding: '20px', 
+                    background: 'white', 
+                    border: '1px solid #e2e8f0',
+                    boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.05)'
+                }}>
+                    <p style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '4px', letterSpacing: '0.02em' }}>
+                        <Zap size={14} fill="#f59e0b" color="#f59e0b" /> {t('offline_tokens').toUpperCase()}
                     </p>
-                    <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--primary)' }}>₹{balance.toLocaleString()}</h2>
+                    <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#1e293b', letterSpacing: '-0.02em' }}>₹{balance.toLocaleString()}</h2>
                 </div>
             </div>
 

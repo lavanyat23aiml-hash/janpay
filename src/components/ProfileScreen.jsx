@@ -77,36 +77,36 @@ const ProfileScreen = () => {
                 textAlign: 'center', 
                 background: 'white', 
                 marginBottom: '24px',
-                border: '1px solid #eee',
-                boxShadow: '0 10px 30px rgba(0,0,0,0.05)'
+                border: '1px solid #f1f5f9',
+                boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05)'
             }}>
                 <div style={{ 
                     display: 'inline-flex', 
-                    background: 'var(--primary)', 
-                    padding: '20px', 
+                    background: 'linear-gradient(135deg, var(--primary) 0%, #512da8 100%)', 
+                    padding: '24px', 
                     borderRadius: '50%', 
                     marginBottom: '16px', 
                     color: 'white',
-                    boxShadow: '0 8px 16px rgba(103,58,183,0.2)'
+                    boxShadow: '0 10px 15px -3px rgba(103, 58, 183, 0.25)'
                 }}>
                     <User size={40} />
                 </div>
-                <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '4px' }}>{user.name || 'User'}</h2>
-                <p style={{ color: '#888', fontSize: '0.85rem', fontWeight: 600, marginBottom: '20px' }}>
+                <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1e293b', marginBottom: '4px', letterSpacing: '-0.01em' }}>{user.name || 'User'}</h2>
+                <p style={{ color: '#64748b', fontSize: '0.85rem', fontWeight: 600, marginBottom: '24px' }}>
                     Linked Mob: +91 {user.phone || '9XXXX XXXXX'}
                 </p>
                 
                 {/* QR Code Section */}
                 <div style={{ 
-                    background: '#f8f9fa', 
-                    padding: '24px', 
-                    borderRadius: '24px', 
+                    background: '#f8fafc', 
+                    padding: '28px', 
+                    borderRadius: '28px', 
                     display: 'inline-block',
-                    marginBottom: '20px',
-                    border: '1px dashed #ddd'
+                    marginBottom: '24px',
+                    border: '1px dashed #cbd5e1'
                 }}>
-                    <div style={{ background: 'white', padding: '12px', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
-                        <div style={{ width: '180px', height: '180px', borderRadius: '8px', overflow: 'hidden' }}>
+                    <div style={{ background: 'white', padding: '12px', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)' }}>
+                        <div style={{ width: '180px', height: '180px', borderRadius: '12px', overflow: 'hidden' }}>
                             <img 
                                 src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=${user.upiId || 'test@upi'}&pn=${user.name || 'User'}`} 
                                 alt="My UPI QR"
@@ -119,16 +119,17 @@ const ProfileScreen = () => {
                 <div style={{ display: 'flex', justifyContent: 'center' }}>
                     <button 
                         onClick={handleCopy}
+                        className="btn"
                         style={{ 
                             display: 'inline-flex', 
                             alignItems: 'center', 
                             gap: '8px', 
-                            background: '#f3f0ff', 
-                            padding: '8px 18px', 
+                            background: '#f1f5f9', 
+                            padding: '10px 20px', 
                             borderRadius: '20px', 
-                            border: 'none', 
-                            color: 'var(--primary)', 
-                            fontWeight: 800, 
+                            border: '1px solid #e2e8f0', 
+                            color: '#475569', 
+                            fontWeight: 700, 
                             fontSize: '0.85rem'
                         }}
                     >
@@ -143,15 +144,15 @@ const ProfileScreen = () => {
                 <h3 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#444', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Landmark size={18} color="var(--primary)" /> {t('primary_bank')}
                 </h3>
-                <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '16px', border: '1.5px solid #eee' }}>
-                    <div style={{ background: '#f5f5f7', padding: '14px', borderRadius: '16px' }}>
+                <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '16px', border: '1px solid #f1f5f9', background: 'white' }}>
+                    <div style={{ background: '#f1f5f9', padding: '14px', borderRadius: '16px' }}>
                         <Building2 size={24} color="var(--primary)" />
                     </div>
                     <div style={{ flex: 1 }}>
-                        <p style={{ fontWeight: 800, fontSize: '1rem', color: '#222' }}>{user.bankName || 'HDFC Bank'}</p>
-                        <p style={{ fontSize: '0.75rem', color: '#888', fontWeight: 600 }}>{user.accountNo || 'XXXX XXXX 1234'} • Savings</p>
+                        <p style={{ fontWeight: 800, fontSize: '1rem', color: '#1e293b' }}>{user.bankName || 'HDFC Bank'}</p>
+                        <p style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>{user.accountNo || 'XXXX XXXX 1234'} • Savings</p>
                     </div>
-                    <div style={{ background: '#e8f5e9', color: '#2e7d32', padding: '6px 12px', borderRadius: '12px', fontSize: '0.65rem', fontWeight: 800 }}>
+                    <div style={{ background: 'var(--success-light)', color: 'var(--success)', padding: '6px 12px', borderRadius: '12px', fontSize: '0.65rem', fontWeight: 800 }}>
                         ACTIVE
                     </div>
                 </div>

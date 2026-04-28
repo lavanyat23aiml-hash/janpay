@@ -65,24 +65,27 @@ const SuccessScreen = () => {
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', damping: 12, stiffness: 200, delay: 0.2 }}
                 style={{ 
-                    width: '120px', 
-                    height: '120px', 
-                    background: '#e8f5e9', 
+                    width: '140px', 
+                    height: '140px', 
+                    background: 'var(--success-light)', 
                     borderRadius: '50%', 
                     display: 'flex', 
                     alignItems: 'center', 
                     justifyContent: 'center',
-                    marginBottom: '24px',
+                    marginBottom: '32px',
                     color: 'var(--success)',
-                    boxShadow: '0 12px 30px rgba(46, 125, 50, 0.15)'
+                    boxShadow: '0 20px 25px -5px rgba(16, 185, 129, 0.1), 0 10px 10px -5px rgba(16, 185, 129, 0.04)'
                 }}
             >
-                <CheckCircle2 size={70} strokeWidth={1.5} />
+                <CheckCircle2 size={80} strokeWidth={1.5} />
             </motion.div>
 
-            <h1 style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--success)', marginBottom: '8px' }}>
-                ₹{transaction.amount} {t('payment_paid')}
+            <h1 style={{ fontSize: '2.5rem', fontWeight: 900, color: 'var(--success)', marginBottom: '8px', letterSpacing: '-0.02em' }}>
+                ₹{transaction.amount}
             </h1>
+            <p style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1f2937', marginBottom: '24px', letterSpacing: '-0.01em' }}>
+                {t('payment_paid')}
+            </p>
 
             {/* Offline/Online Logic Badge */}
             {isOffline ? (
@@ -142,9 +145,9 @@ const SuccessScreen = () => {
             <div className="card" style={{ 
                 width: '100%', 
                 textAlign: 'left', 
-                marginBottom: '16px',
-                background: isOffline ? '#fffdf0' : '#f9f9f9',
-                border: `1px solid ${isOffline ? '#f9eb9d' : '#eee'}`
+                marginBottom: '20px',
+                background: isOffline ? 'var(--warning-light)' : 'white',
+                border: `1px solid ${isOffline ? '#fde68a' : '#f1f5f9'}`
             }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '14px' }}>
                     <span style={{ fontSize: '0.85rem', color: '#888' }}>{t('recipient')}</span>

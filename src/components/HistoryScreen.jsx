@@ -142,12 +142,13 @@ const HistoryScreen = () => {
                                 onClick={() => navigate('/tx-detail', { state: { transaction: tx } })}
                                 className="card"
                                 style={{ 
-                                    padding: '16px', 
+                                    padding: '18px', 
                                     display: 'flex', 
                                     gap: '16px', 
                                     alignItems: 'center', 
                                     cursor: 'pointer',
-                                    border: '1.5px solid #f8f8f8'
+                                    border: '1px solid #f1f5f9',
+                                    boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.05)'
                                 }}
                             >
                                 <div style={{ 
@@ -173,18 +174,18 @@ const HistoryScreen = () => {
                                         
                                         <div style={{ display: 'flex', gap: '6px' }}>
                                             <span style={{ 
-                                                fontSize: '0.55rem', fontWeight: 900, padding: '2px 6px', borderRadius: '4px',
-                                                background: tx.type === 'online' ? '#e3f2fd' : '#fff3e0',
-                                                color: tx.type === 'online' ? '#1565c0' : '#e65100',
-                                                letterSpacing: '0.5px'
+                                                fontSize: '0.6rem', fontWeight: 800, padding: '4px 8px', borderRadius: '6px',
+                                                background: tx.type === 'online' ? '#eef2ff' : 'var(--warning-light)',
+                                                color: tx.type === 'online' ? '#4f46e5' : '#b45309',
+                                                letterSpacing: '0.025em'
                                             }}>
                                                 {tx.type.toUpperCase()}
                                             </span>
                                             <span style={{ 
-                                                fontSize: '0.55rem', fontWeight: 900, padding: '2px 6px', borderRadius: '4px',
-                                                background: tx.status === 'Completed' ? '#e8f5e9' : tx.status === 'Pending' ? '#fff8e1' : '#ffebee',
-                                                color: tx.status === 'Completed' ? '#2e7d32' : tx.status === 'Pending' ? '#ff8f00' : '#d32f2f',
-                                                letterSpacing: '0.5px'
+                                                fontSize: '0.6rem', fontWeight: 800, padding: '4px 8px', borderRadius: '6px',
+                                                background: tx.status === 'Completed' ? 'var(--success-light)' : tx.status === 'Pending' ? 'var(--warning-light)' : 'var(--error-light)',
+                                                color: tx.status === 'Completed' ? 'var(--success)' : tx.status === 'Pending' ? 'var(--warning)' : 'var(--error)',
+                                                letterSpacing: '0.025em'
                                             }}>
                                                 {tx.status.toUpperCase()}
                                             </span>
